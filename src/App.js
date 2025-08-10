@@ -1,23 +1,30 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import Counter from "./components/Counter";
+import ListView from "./components/ListView";
+import "./App.css";
 
 function App() {
+  const [list, setList] = useState([]);
+
+  const handleAdd = (value) => {
+    if (!list.includes(value)) {
+      setList([...list, value]);
+    }
+  };
+
+  const handleDelete = (value) => {
+    setList(list.filter((num) => num !== value));
+  };
+
+  const handleReset = () => {
+    setList([]);
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="app">
+      <h1>Counter & List App</h1>
+      <Counter onAdd={handleAdd} />
+      <ListView list={list} onDelete={handleDelete} onReset={handleReset} />
     </div>
   );
 }
